@@ -1,0 +1,25 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# ---- Jupyter ----
+.ipynb_checkpoints/
+
+# ---- Data (large files) ----
+data/raw/*
+!data/raw/.gitkeep
+
+# ---- Model outputs ----
+results/*.pt
+results/*.pth
+results/*.log
+
+# ---- OS / IDE ----
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

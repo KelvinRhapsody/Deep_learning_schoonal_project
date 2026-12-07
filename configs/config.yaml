@@ -1,0 +1,47 @@
+# ============================================================
+# 全局实验配置
+# 修改本文件即可切换数据、模型与训练超参数，无需改动代码。
+# ============================================================
+
+project:
+  name: "chinese-sentiment-text-classification"
+  seed: 42
+
+# ---------- 数据 ----------
+data:
+  url: "https://raw.githubusercontent.com/SophonPlus/ChineseNlpCorpus/master/datasets/ChnSentiCorp_htl_all/ChnSentiCorp_htl_all.csv"
+  raw_dir: "data/raw"
+  filename: "ChnSentiCorp_htl_all.csv"
+  text_col: "review"
+  label_col: "label"
+  split: [0.8, 0.1, 0.1]      # train / val / test
+  max_seq_len: 64
+  vocab_size: 20000
+  min_freq: 2
+
+# ---------- 模型 ----------
+model:
+  embed_dim: 256
+  hidden_size: 128            # LSTM 隐层维度
+  num_layers: 2               # LSTM 层数（双向）
+  dropout: 0.2
+
+# ---------- 训练 ----------
+train:
+  epochs: 10
+  batch_size: 32
+  lr: 5.0e-4
+  optimizer: "Adam"           # Adam | AdamW | SGD
+  device: "auto"              # auto | cpu | cuda
+
+# ---------- 超参数调优网格（4 组，满足课程调优要求）----------
+search_grid:
+  - {lr: 1.0e-3, batch_size: 32, dropout: 0.2, optimizer: "Adam"}
+  - {lr: 5.0e-4, batch_size: 32, dropout: 0.2, optimizer: "Adam"}
+  - {lr: 1.0e-3, batch_size: 64, dropout: 0.3, optimizer: "AdamW"}
+  - {lr: 2.0e-3, batch_size: 16, dropout: 0.1, optimizer: "SGD"}
+
+# ---------- 输出 ----------
+output:
+  result_dir: "results"
+  figure_dpi: 150
